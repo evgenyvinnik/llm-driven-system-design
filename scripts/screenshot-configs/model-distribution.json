@@ -1,0 +1,35 @@
+{
+  "name": "model-distribution",
+  "frontendPort": 5173,
+  "backendRequired": true,
+  "dbName": "model_distribution",
+  "dbUser": "modeldist",
+  "auth": {
+    "enabled": true,
+    "loginUrl": "/login",
+    "credentials": { "username": "alice", "password": "password123" },
+    "usernameSelector": "input[name='username']",
+    "passwordSelector": "input[name='password']",
+    "submitSelector": "button[type='submit']",
+    "successIndicator": "main"
+  },
+  "screens": [
+    { "name": "01-login", "path": "/login", "waitFor": "form", "skipAuth": true, "delay": 500 },
+    { "name": "02-dashboard", "path": "/dashboard", "waitFor": "[data-testid='dashboard']", "delay": 2500, "fullPage": true },
+    { "name": "03-distribution-in-progress", "path": "/distributions/v4", "waitFor": "[data-testid='distribution']", "delay": 2500, "fullPage": true },
+    { "name": "04-distribution-chaos", "path": "/distributions/v2", "waitFor": "[data-testid='distribution']", "delay": 2500, "fullPage": true },
+    { "name": "05-forged-manifest", "path": "/distributions/v2.1-hotfix", "waitFor": "[data-testid='distribution']", "delay": 2500, "fullPage": true },
+    { "name": "06-releases", "path": "/releases", "waitFor": "table[aria-label='Releases']", "delay": 1500 },
+    { "name": "07-release-manifest", "path": "/releases/v2", "waitFor": "[aria-label='Signature check']", "delay": 1500, "fullPage": true },
+    { "name": "08-rollout-halted", "path": "/rollouts/v3", "waitFor": "[data-halted='true']", "delay": 2000, "fullPage": true },
+    { "name": "09-rollout-completed", "path": "/rollouts/v2", "waitFor": "[aria-label='Rollout waves']", "delay": 2000, "fullPage": true },
+    { "name": "10-rollouts", "path": "/rollouts", "waitFor": "table[aria-label='Rollouts']", "delay": 1500 },
+    { "name": "11-experiments", "path": "/experiments", "waitFor": "[data-testid='experiments']", "delay": 2000, "fullPage": true },
+    { "name": "12-estimator", "path": "/estimator", "waitFor": "[data-testid='estimator']", "delay": 2000, "fullPage": true },
+    { "name": "13-hosts", "path": "/hosts", "waitFor": "table[aria-label='Hosts']", "delay": 2500, "fullPage": true },
+    { "name": "14-chaos", "path": "/chaos", "waitFor": "table[aria-label='Host chaos']", "delay": 2000, "fullPage": true },
+    { "name": "15-distributions", "path": "/distributions", "waitFor": "table[aria-label='Distributions']", "delay": 1500 },
+    { "name": "16-viewer-cannot-act", "path": "/rollouts/v3", "waitFor": "[data-halted='true']", "delay": 2000, "loginAs": { "username": "bob", "password": "password123" } }
+  ],
+  "viewport": { "width": 1440, "height": 900 }
+}

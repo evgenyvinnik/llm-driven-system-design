@@ -1,0 +1,30 @@
+{
+  "name": "file-cache",
+  "frontendPort": 5173,
+  "backendPort": 3000,
+  "backendRequired": true,
+  "dbName": "file_cache",
+  "dbUser": "filecache",
+  "auth": {
+    "enabled": true,
+    "loginUrl": "/login",
+    "credentials": { "username": "admin", "password": "password123" },
+    "usernameSelector": "input[name='username']",
+    "passwordSelector": "input[name='password']",
+    "submitSelector": "button[type='submit']",
+    "successIndicator": "main"
+  },
+  "screens": [
+    { "name": "01-login", "path": "/login", "waitFor": "form", "skipAuth": true, "delay": 500 },
+    { "name": "02-dashboard", "path": "/", "waitFor": "section[aria-label='Fleet totals']", "delay": 2500, "fullPage": true },
+    { "name": "03-objects", "path": "/objects", "waitFor": "table[aria-label='Cache entries']", "delay": 2500, "fullPage": true },
+    { "name": "04-reads", "path": "/reads", "waitFor": "table[aria-label='Recent reads']", "delay": 2500, "fullPage": true },
+    { "name": "05-policies", "path": "/policies", "waitFor": "table[aria-label='Policy comparison']", "delay": 1500, "fullPage": true },
+    { "name": "06-chaos", "path": "/chaos", "waitFor": "section[aria-label='Chaos switches']", "delay": 2000, "fullPage": true },
+    { "name": "07-namespaces", "path": "/namespaces", "waitFor": "section[aria-label='Namespaces']", "delay": 2000, "fullPage": true },
+    { "name": "08-alice-objects", "path": "/objects", "waitFor": "table[aria-label='Cache entries']", "delay": 2500, "fullPage": true, "loginAs": { "username": "alice", "password": "password123" } },
+    { "name": "09-bob-reads", "path": "/reads", "waitFor": "table[aria-label='Recent reads']", "delay": 2500, "fullPage": true, "loginAs": { "username": "bob", "password": "password123" } },
+    { "name": "10-alice-namespaces", "path": "/namespaces", "waitFor": "section[aria-label='Namespaces']", "delay": 1500, "loginAs": { "username": "alice", "password": "password123" } }
+  ],
+  "viewport": { "width": 1440, "height": 900 }
+}

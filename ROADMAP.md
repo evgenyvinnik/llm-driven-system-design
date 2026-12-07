@@ -1,5 +1,7 @@
 # Roadmap: Planned Projects
 
+**Status:** every project below is built (25 of 25). Each entry is kept as the original brief, so numbering and links stay stable. New projects follow [Starting a Planned Project](#starting-a-planned-project).
+
 The next round of projects for this repository, focused on AI products and developer platforms: prompt tooling, LLM chat, token streaming, multi-tenant APIs and reliable asynchronous work. The list started as a survey of publicly reported system design questions and question banks (compiled October 2026), and was then checked against the projects that already exist here. Topics this repository already covers are listed separately with the gaps worth closing. A second survey, in November 2026, added a [rail operations track](#rail-operations-track-bnsf) for BNSF Railway loops: predictive asset health from wayside sensors, locomotive fueling, and the existing system review round.
 
 Each planned project uses the standard layout described in [CLAUDE.md](./CLAUDE.md): `architecture.md`, the three `system-design-answer-*.md` files, a project `CLAUDE.md`, `frontend/`, `backend/` and `docker-compose.yml`. Each entry below is a starting point for that project's `architecture.md`. It gives the scope, core entities, the hard problems worth implementing and the follow-up questions the interview answers must cover.
@@ -47,9 +49,9 @@ Sources surveyed: Glassdoor, Aced (formerly Exponent) and Hello Interview. Proje
 | 10 | [LLM Eval Dashboard](#10-llm-eval-dashboard) ✅ Built | [`llm-eval-dashboard/`](./llm-eval-dashboard/) | 2 | Practice extension | prompt-playground, job-scheduler |
 | 11 | [CI/CD Platform](#11-cicd-platform) ✅ Built | [`ci-cd-platform/`](./ci-cd-platform/) | 2 | OpenAI (community) | job-scheduler, github |
 | 12 | [AI Code Review](#12-ai-code-review) ✅ Built | [`ai-code-review/`](./ai-code-review/) | 2 | Anthropic (guide-reported) | github, ai-code-assistant |
-| 13 | [File Cache](#13-file-cache) | `file-cache/` | 3 | Anthropic (candidate report) | distributed-cache |
-| 14 | [Model Distribution](#14-model-distribution) | `model-distribution/` | 3 | Anthropic (candidate report) | — |
-| 15 | [Online Chess](#15-online-chess) | `online-chess/` | 3 | OpenAI (community) | r-place, online-auction |
+| 13 | [File Cache](#13-file-cache) ✅ Built | [`file-cache/`](./file-cache/) | 3 | Anthropic (candidate report) | distributed-cache |
+| 14 | [Model Distribution](#14-model-distribution) ✅ Built | [`model-distribution/`](./model-distribution/) | 3 | Anthropic (candidate report) | — |
+| 15 | [Online Chess](#15-online-chess) ✅ Built | [`online-chess/`](./online-chess/) | 3 | OpenAI (community) | r-place, online-auction |
 | 16 | [File System](#16-file-system) ✅ Built | [`file-system/`](./file-system/) | 3 | Anthropic (community, online assessment; candidate report for the dedup variant) | dropbox |
 | 17 | [Console Growth Take-Home](#17-console-growth-take-home) ✅ Built | [`console-growth/`](./console-growth/) | 3 | Anthropic (candidate report: growth engineering take-home) | experimentation-platform |
 | 18 | [In-App Assistant](#18-in-app-assistant) ✅ Built | [`in-app-assistant/`](./in-app-assistant/) | 2 | Practice extension (the sidebar variant of #2, built out) | ai-chat (#2), document-qa (#8), prompt-playground |
@@ -63,7 +65,7 @@ Sources surveyed: Glassdoor, Aced (formerly Exponent) and Hello Interview. Proje
 
 - **Tier 1** covers the core product-facing work for AI and full-stack roles. All six are built.
 - **Tier 2** covers variations on tier-1 designs. Each reuses a tier-1 data model or an existing project's patterns. All seven are built.
-- **Tier 3** covers infrastructure specialties and lower-relevance topics. Build these when a target role calls for them.
+- **Tier 3** covers infrastructure specialties and lower-relevance topics. Build these when a target role calls for them. All five are built.
 - **Rail** covers prompts reported for BNSF Railway loops and the domain around them. See the [rail operations track](#rail-operations-track-bnsf) for the rehearsal order.
 - **Builds on** lists existing projects whose patterns can be reused. Read their `architecture.md` before starting.
 
@@ -561,6 +563,8 @@ Each answer should also walk through **one successful and one failed execution t
 
 **Folder:** `file-cache/` · **Signal:** Anthropic (candidate report; the question doesn't say whether the cache is local or distributed, so clarify that first)
 
+**Status:** ✅ Built. See [file-cache/](./file-cache/) and its [architecture.md](./file-cache/architecture.md). The entry below is kept as the original brief.
+
 **Problem.** Applications repeatedly read large files from a slow origin. Add a cache, bounded in bytes, that speeds up reads without ever serving incorrect content. The [distributed-cache](./distributed-cache/) project is a key-value cache. This one stores whole files.
 
 **Core entities.**
@@ -584,6 +588,8 @@ Each answer should also walk through **one successful and one failed execution t
 
 **Folder:** `model-distribution/` · **Signal:** Anthropic (candidate report; a community version specifies a 500 GB file, 1,000 servers and a 10 Gbit/s link)
 
+**Status:** ✅ Built. See [model-distribution/](./model-distribution/) and its [architecture.md](./model-distribution/architecture.md). The entry below is kept as the original brief.
+
 **Problem.** Distribute a huge file to thousands of machines, each with limited bandwidth, while tolerating interrupted transfers, failed hosts and corrupt chunks. Then activate the new version safely.
 
 **Core entities.**
@@ -606,6 +612,8 @@ Each answer should also walk through **one successful and one failed execution t
 ### 15. Online Chess
 
 **Folder:** `online-chess/` · **Signal:** OpenAI (community attribution)
+
+**Status:** ✅ Built. See [online-chess/](./online-chess/) and its [architecture.md](./online-chess/architecture.md). The entry below is kept as the original brief.
 
 **Problem.** Real-time games with move validation, clocks, matchmaking, reconnecting clients and spectators.
 

@@ -16,7 +16,7 @@ With the assistance of LLMs like Claude, we can rapidly prototype lightweight ve
 
 ## System Design Challenges
 
-Each folder contains an independent implementation of a system design problem: **111 implemented projects**, 3 design-only write-ups of external projects, and 3 more planned in [ROADMAP.md](./ROADMAP.md).
+Each folder contains an independent implementation of a system design problem: **114 implemented projects** and 3 design-only write-ups of external projects. Every project in [ROADMAP.md](./ROADMAP.md) is built.
 
 ### URL Shortening & Web Services
 
@@ -32,6 +32,7 @@ Each folder contains an independent implementation of a system design problem: *
 | [Dropbox](./dropbox/) | Cloud file storage and synchronization | ✅ Implemented |
 | [Distributed Cache](./distributed-cache/) | High-performance caching layer | ✅ Implemented |
 | [File System](./file-system/) | Four-level online-assessment practice (file store or key-value database), scaled into a namespace service with quotas and restores | ✅ Implemented |
+| [File Cache](./file-cache/) | Byte-bounded cache for large files in front of a slow origin: single-flight fills that readers stream from, verified atomic commits, size-aware admission over segmented LRU, refcounted eviction, ETag revalidation, ACLs at the cache, and a consistent-hash fleet | ✅ Implemented |
 
 ### Social Media & Content
 
@@ -49,6 +50,12 @@ Each folder contains an independent implementation of a system design problem: *
 | [TikTok](./tiktok/) | Short-form video platform | ✅ Implemented |
 | [Kindle Highlights](./kindle-highlights/) | Social reading platform with real-time sync | ✅ Implemented |
 | [Pinterest](./pinterest/) | Visual discovery with pins, boards, and masonry feed | ✅ Implemented |
+
+### Games
+
+| Project | Description | Status |
+|---------|-------------|--------|
+| [Online Chess](./online-chess/) | Real-time chess platform: server-authoritative moves and clocks, one fenced writer per game with failover, gateways split from game services, reconnects from a snapshot plus events, widening matchmaking, Glicko-2 ratings and delayed spectators | ✅ Implemented |
 
 ### Messaging & Communication
 
@@ -197,6 +204,7 @@ Each folder contains an independent implementation of a system design problem: *
 | [Settings Service](./settings-service/) | Backend for an existing preferences screen: effective values under org policy, per-key PATCH with conflict detection, validation, and live sync across tabs and devices | ✅ Implemented |
 | [Webhook Platform](./webhook-platform/) | Signed, retried, replayable HTTP event delivery: transactional outbox, per-endpoint isolation, secret rotation, SSRF protection, and a fault-injecting mock receiver | ✅ Implemented |
 | [Experimentation Platform](./experimentation-platform/) | Feature flags and A/B tests: deterministic bucketing with stable ranges across ramps, a local-evaluation SDK with pushed snapshots and a seconds-fast kill switch, exposure-only analysis with SRM checks | ✅ Implemented |
+| [Model Distribution](./model-distribution/) | Peer-assisted distribution of a huge file to a simulated fleet: bandwidth lower bounds first, signed manifests and per-chunk verification, rarest-first vs tree fan-out, rack-aware links, resumable transfers, and activation as a separate canary rollout with rollback | ✅ Implemented |
 
 ### UI Components & Patterns
 
@@ -216,13 +224,7 @@ External projects demonstrating system design concepts (with local architecture 
 
 ### Planned Projects
 
-[ROADMAP.md](./ROADMAP.md) came from two surveys of reported interview questions, and both are nearly done. The [rail operations track](./ROADMAP.md#rail-operations-track-bnsf) for BNSF Railway loops is complete, with all 7 projects built. The AI products and developer platforms round has 15 of 18 built, including every tier 1 and tier 2 project. The three left are tier 3 infrastructure specialties. See [ROADMAP.md](./ROADMAP.md) for each project's scope, core entities, hard problems and interview follow-ups.
-
-| Project | Description | Status |
-|---------|-------------|--------|
-| [File Cache](./ROADMAP.md#13-file-cache) | Byte-bounded cache for large files with single-flight fills | 📋 Planned |
-| [Model Distribution](./ROADMAP.md#14-model-distribution) | Peer-assisted distribution of a huge file to a fleet, then safe activation | 📋 Planned |
-| [Online Chess](./ROADMAP.md#15-online-chess) | Real-time games with authoritative state, clocks, matchmaking, and spectators | 📋 Planned |
+[ROADMAP.md](./ROADMAP.md) came from two surveys of reported interview questions, and every project in it is built: all 18 in the AI products and developer platforms round, including the tier 3 infrastructure specialties, and all 7 in the [rail operations track](./ROADMAP.md#rail-operations-track-bnsf) for BNSF Railway loops. A new planned project gets a row here until it's built; [ROADMAP.md](./ROADMAP.md#starting-a-planned-project) explains how to start one.
 
 ## Interview Practice
 

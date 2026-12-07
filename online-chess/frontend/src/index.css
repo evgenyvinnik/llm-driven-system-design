@@ -1,0 +1,49 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-ink-50 text-ink-900 antialiased;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-xl border border-ink-100 bg-white p-4 shadow-sm;
+  }
+  .card-title {
+    @apply mb-3 text-xs font-semibold uppercase tracking-wider text-ink-400;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-md bg-ink-800 px-3 py-1.5 text-sm font-medium text-brass-100 hover:bg-ink-900 disabled:cursor-not-allowed disabled:opacity-40;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-md border border-ink-200 bg-white px-3 py-1.5 text-sm font-medium text-ink-800 hover:bg-ink-50 disabled:cursor-not-allowed disabled:opacity-40;
+  }
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-md border border-rose-200 bg-rose-50 px-3 py-1.5 text-sm font-medium text-rose-800 hover:bg-rose-100 disabled:cursor-not-allowed disabled:opacity-40;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium;
+  }
+  .table {
+    @apply w-full text-left text-sm;
+  }
+  .table th {
+    @apply border-b border-ink-100 px-2 py-1.5 text-xs font-semibold uppercase tracking-wide text-ink-400;
+  }
+  .table td {
+    @apply border-b border-ink-50 px-2 py-1.5;
+  }
+  .link {
+    @apply text-plum-700 underline-offset-2 hover:underline;
+  }
+}
+
+.board-cursor {
+  display: none;
+}
+svg:focus-visible .board-cursor {
+  display: inline;
+}
