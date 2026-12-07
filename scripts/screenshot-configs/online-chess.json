@@ -1,0 +1,31 @@
+{
+  "name": "online-chess",
+  "frontendPort": 5173,
+  "backendRequired": true,
+  "backendPort": 3000,
+  "dbName": "online_chess",
+  "dbUser": "chess",
+  "auth": {
+    "enabled": true,
+    "loginUrl": "/login",
+    "credentials": { "username": "alice", "password": "password123" },
+    "usernameSelector": "input[name='username']",
+    "passwordSelector": "input[name='password']",
+    "submitSelector": "button[type='submit']",
+    "successIndicator": "main"
+  },
+  "screens": [
+    { "name": "01-login", "path": "/login", "waitFor": "form", "skipAuth": true, "delay": 500 },
+    { "name": "02-lobby-seek-widening", "path": "/lobby", "waitFor": "[data-testid='seek-range']", "delay": 1500, "fullPage": true, "loginAs": { "username": "carol", "password": "password123" } },
+    { "name": "03-spectator-delay", "path": "/watch/g_demo_exhibition", "waitFor": "[data-testid='delay-badge']", "delay": 3000, "loginAs": { "username": "carol", "password": "password123" } },
+    { "name": "04-game-live-alice", "path": "/play/g_demo_live", "waitFor": "svg[aria-label='Chess board']", "delay": 2500 },
+    { "name": "05-archive", "path": "/archive", "waitFor": "table[aria-label='Finished games']", "delay": 1000, "fullPage": true },
+    { "name": "06-replay-checkmate", "path": "/archive/g_seed_mate?ply=7", "waitFor": "[aria-label='Replay controls']", "delay": 1000 },
+    { "name": "07-replay-flag-insufficient", "path": "/archive/g_seed_flag_draw", "waitFor": "[aria-label='Replay controls']", "delay": 1000 },
+    { "name": "08-replay-stalemate", "path": "/archive/g_seed_stalemate", "waitFor": "[aria-label='Replay controls']", "delay": 1000 },
+    { "name": "09-profile-ratings", "path": "/profile/alice", "waitFor": "svg[aria-label='Rating history']", "delay": 1000, "fullPage": true },
+    { "name": "10-game-live-bob", "path": "/play/g_demo_live", "waitFor": "svg[aria-label='Chess board']", "delay": 2500, "loginAs": { "username": "bob", "password": "password123" } },
+    { "name": "11-admin-after-failover", "path": "/admin", "waitFor": "table[aria-label='Failovers']", "delay": 1500, "fullPage": true, "loginAs": { "username": "admin", "password": "password123" } }
+  ],
+  "viewport": { "width": 1440, "height": 900 }
+}

@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.env
+.env.*
+playwright-report/
+test-results/
+frontend/node_modules/.tmp/
+*.tsbuildinfo
+# Chunk data, host state and fleet logs (DATA_DIR defaults to backend/.data)
+backend/.data/
+.data/

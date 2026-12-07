@@ -1,0 +1,56 @@
+services:
+  # Users, namespaces, grants and the ACL version: who may read what.
+  postgres:
+    image: postgres:16-alpine
+    container_name: file-cache-postgres
+    ports:
+      - "${FILECACHE_PG_PORT:-5432}:5432"
+    environment:
+      POSTGRES_USER: filecache
+      POSTGRES_PASSWORD: filecache_password
+      POSTGRES_DB: file_cache
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U filecache -d file_cache"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  # Service name "redis" is what the repo's screenshot/triage scripts look for.
+  # Sessions, node membership heartbeats, the ACL change channel. Not a source of truth.
+  redis:
+    image: valkey/valkey:7-alpine
+    container_name: file-cache-valkey
+    ports:
+      - "${FILECACHE_VALKEY_PORT:-6379}:6379"
+    healthcheck:
+      test: ["CMD", "valkey-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # The origin's backing store (~420 MB seeded). The cache never talks to it
+  # directly: the origin proxy (backend/src/origin) sits in between and injects
+  # latency, a bandwidth cap and faults.
+  minio:
+    image: minio/minio:latest
+    container_name: file-cache-minio
+    command: server /data --console-address ":9001"
+    ports:
+      - "${FILECACHE_MINIO_PORT:-9000}:9000"
+      - "${FILECACHE_MINIO_CONSOLE_PORT:-9001}:9001"
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: minioadmin
+    volumes:
+      - minio_data:/data
+    healthcheck:
+      test: ["CMD", "mc", "ready", "local"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  postgres_data:
+  minio_data:

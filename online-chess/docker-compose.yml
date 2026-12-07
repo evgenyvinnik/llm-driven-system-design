@@ -1,0 +1,37 @@
+services:
+  # Source of truth: games, the move log (with server-measured clocks per move),
+  # the writer fencing token, match tickets, ratings and rating history.
+  postgres:
+    image: postgres:16-alpine
+    container_name: online-chess-postgres
+    ports:
+      - "${CHESS_PG_PORT:-5432}:5432"
+    environment:
+      POSTGRES_USER: chess
+      POSTGRES_PASSWORD: chess_password
+      POSTGRES_DB: online_chess
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U chess -d online_chess"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  # Service name "redis" is what the repo's screenshot/triage scripts look for.
+  # Sessions, writer leases, the instance registry, spectator counts, chaos
+  # settings and the pub/sub fan-out. Losing it pauses play until leases are
+  # re-acquired; no move is lost, because moves live in PostgreSQL.
+  redis:
+    image: valkey/valkey:7-alpine
+    container_name: online-chess-valkey
+    ports:
+      - "${CHESS_VALKEY_PORT:-6379}:6379"
+    healthcheck:
+      test: ["CMD", "valkey-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  postgres_data:
